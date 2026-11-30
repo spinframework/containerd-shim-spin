@@ -24,7 +24,7 @@ jobs:
     outputs:
       release_version: ${{ steps.set_version.outputs.RELEASE_VERSION }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Resolve Kubernetes version
         id: kubernetes
@@ -43,7 +43,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Testing Kubernetes $KUBERNETES_VERSION (upstream patch: $version)"
 
-      - uses: azure/setup-kubectl@v4
+      - uses: azure/setup-kubectl@v5
         with:
           version: ${{ steps.kubernetes.outputs.version }}
 
@@ -97,7 +97,7 @@ jobs:
           echo "KIND_NODE_IMAGE=$image" >> "$GITHUB_ENV"
           echo "Testing kind $KIND_VERSION with $image"
 
-      - uses: helm/kind-action@v1.14.0
+      - uses: helm/kind-action@v1.15.2
         if: matrix.distribution == 'kind'
         with:
           install_only: true
@@ -153,7 +153,7 @@ jobs:
       packages: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/download-artifact@v8
         with:
