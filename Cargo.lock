@@ -1703,14 +1703,14 @@ dependencies = [
  "trigger-sqs",
  "url",
  "wasmtime",
+ "wasmtime-cli-flags",
  "wat",
 ]
 
 [[package]]
 name = "containerd-shim-wasm"
 version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38357d0c7fdb42eea29ad99f1da2488c2a93ad3ca5d0e684121b34ca815c75c0"
+source = "git+https://github.com/containerd/runwasi?rev=f1401719a3e981956ced9cd685abb2a49190bd1c#f1401719a3e981956ced9cd685abb2a49190bd1c"
 dependencies = [
  "anyhow",
  "caps",
@@ -1743,8 +1743,7 @@ dependencies = [
 [[package]]
 name = "containerd-shimkit"
 version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f548b19bee283fec7d8763d904e52278da1982b760d8a83e5d282045dd25111"
+source = "git+https://github.com/containerd/runwasi?rev=f1401719a3e981956ced9cd685abb2a49190bd1c#f1401719a3e981956ced9cd685abb2a49190bd1c"
 dependencies = [
  "anyhow",
  "caps",
@@ -11033,6 +11032,18 @@ dependencies = [
  "wat",
  "windows-sys 0.61.2",
  "wit-parser 0.261.0",
+]
+
+[[package]]
+name = "wasmtime-cli-flags"
+version = "50.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86938eda54230be90355717123fa1f58636f6c44c04e5c0bd122041c71ab4d45"
+dependencies = [
+ "serde",
+ "serde_derive",
+ "toml 1.1.8+spec-1.1.0",
+ "wasmtime",
 ]
 
 [[package]]

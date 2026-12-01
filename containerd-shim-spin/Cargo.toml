@@ -11,7 +11,7 @@ Containerd shim for running Spin workloads.
 """
 
 [dependencies]
-containerd-shim-wasm = { version = "1.0.1", default-features = false, features = ["opentelemetry"]}
+containerd-shim-wasm = { git = "https://github.com/containerd/runwasi", rev = "f1401719a3e981956ced9cd685abb2a49190bd1c", default-features = false, features = ["opentelemetry"] }
 log = "0.4"
 spin-app = { git = "https://github.com/spinframework/spin", tag = "v4.2.6" }
 spin-componentize = { git = "https://github.com/spinframework/spin", tag = "v4.2.6" }
@@ -32,6 +32,7 @@ spin-runtime-factors = { git = "https://github.com/spinframework/spin", tag = "v
 spin-core = { git = "https://github.com/spinframework/spin", tag = "v4.2.6" }
 spin-factor-outbound-networking = { git = "https://github.com/spinframework/spin", tag = "v4.2.6" }
 wasmtime = "50.0.1"
+wasmtime-cli-flags = { version = "50.0.1", features = ["toml", "component-model", "component-model-async", "gc", "stack-switching", "threads"] }
 openssl = { version = "*", features = ["vendored"] }
 anyhow = "1.0"
 oci-spec = "0.9"

@@ -174,6 +174,36 @@ mod tests {
     }
 
     #[test]
+    fn wasmtime_config_applies_wasm_features() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("wasmtime.toml");
+        let module = wat::parse_str("(module (memory i64 1))").unwrap();
+
+        for enabled in [false, true] {
+            std::fs::write(
+                &path,
+                format!("[wasm]\nmemory64 = {enabled}\ncomponent-model = true\n"),
+            )
+            .unwrap();
+            let mut config = spin_core_config_from_wasmtime_config_path(&path).unwrap();
+            let engine = wasmtime::Engine::new(config.wasmtime_config()).unwrap();
+            assert_eq!(
+                wasmtime::Module::validate(&engine, &module).is_ok(),
+                enabled
+            );
+        }
+    }
+
+    #[test]
+    fn wasmtime_config_missing_or_invalid() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("wasmtime.toml");
+        assert!(spin_core_config_from_wasmtime_config_path(&path).is_ok());
+        std::fs::write(&path, "[wasm]\nmemory64 = 'invalid'").unwrap();
+        assert!(spin_core_config_from_wasmtime_config_path(&path).is_err());
+    }
+
+    #[test]
     fn is_wasm_content_test() {
         let wasm_content = WasmLayer {
             layer: vec![],
