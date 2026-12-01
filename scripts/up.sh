@@ -73,9 +73,10 @@ kubectl wait --for=condition=ready node --all --timeout=120s
 helm repo add traefik https://helm.traefik.io/traefik
 helm repo update
 helm install traefik traefik/traefik \
+  --version 43.0.0 \
   --namespace traefik --create-namespace \
   --set deployment.kind=DaemonSet \
-  --set service.type=ClusterIP \
+  --set service.spec.type=ClusterIP \
   --set ports.web.hostPort=80 \
   --set tolerations[0].key=node-role.kubernetes.io/control-plane \
   --set tolerations[0].effect=NoSchedule \
