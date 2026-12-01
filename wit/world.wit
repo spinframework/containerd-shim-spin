@@ -1,4 +1,4 @@
-package spinkube:containerd-shim-spin@0.26.0;
+package spinkube:containerd-shim-spin@0.27.2;
 
 // HTTP trigger
 
