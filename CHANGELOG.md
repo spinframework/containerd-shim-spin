@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - TODO
 
+## [v0.28.0] - 2026-12-01
+- Bump WIT package version to current version ([#486](https://github.com/spinframework/containerd-shim-spin/pull/486))
+- Publish a target environment for the containerd-shim-spin- #453
+([#453](https://github.com/spinframework/containerd-shim-spin/pull/453))
+- Bump dependencies, update to Spin v4.3.0, and pin Traefik version in tests ([#484](https://github.com/spinframework/containerd-shim-spin/pull/484))
+
 ## [v0.27.2] - 2026-11-02
 
 ### Changed
