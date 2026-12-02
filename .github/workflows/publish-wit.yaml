@@ -63,9 +63,11 @@ jobs:
           repository: spinframework/spin-environments
           token: ${{ secrets.SPIN_ENVIRONMENTS_PR_TOKEN }}
 
-      - name: Add environment definition for new release
-        id: env-file
+      - name: Create or update pull request
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SPIN_ENVIRONMENTS_PR_TOKEN }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           dir=envs/containerd-shim-spin
@@ -76,24 +78,44 @@ jobs:
           fi
 
           previous_file=$(printf '%s\n' "${dir}"/containerd-shim-spin@*.toml | sort -V | tail -1)
+          if [[ ! -f "${previous_file}" ]]; then
+            echo "No existing containerd-shim-spin environment definition found" >&2
+            exit 1
+          fi
           previous_version=$(basename "${previous_file}" .toml)
           previous_version=${previous_version#containerd-shim-spin@}
-          echo "Creating ${new_file} from ${previous_file} (${previous_version} -> ${VERSION})"
 
+          branch="containerd-shim-spin-${VERSION}"
+          if [[ -n "$(git ls-remote --heads origin "${branch}")" ]]; then
+            git fetch origin "${branch}"
+            git checkout -B "${branch}" FETCH_HEAD
+          else
+            git checkout -b "${branch}"
+          fi
+
+          echo "Generating ${new_file} from ${previous_file} (${previous_version} -> ${VERSION})"
           escaped_previous=$(printf '%s' "${previous_version}" | sed 's/[.[\*^$/]/\\&/g')
           sed "s/${escaped_previous}/${VERSION}/g" "${previous_file}" > "${new_file}"
-          echo "previous_version=${previous_version}" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          # Use the official noreply email address for the built-in GitHub Actions bot
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${new_file}"
+          if ! git diff --cached --quiet; then
+            git commit -s -m "Add containerd-shim-spin@${VERSION} environment"
+          fi
 
-      - name: Create pull request
-        uses: peter-evans/create-pull-request@v8
-        with:
-          token: ${{ secrets.SPIN_ENVIRONMENTS_PR_TOKEN }}
-          branch: containerd-shim-spin-${{ env.VERSION }}
-          commit-message: "Add containerd-shim-spin@${{ env.VERSION }} environment"
-          title: "Add containerd-shim-spin@${{ env.VERSION }} environment"
-          body: |
-            Adds the environment definition for [containerd-shim-spin v${{ env.VERSION }}](https://github.com/${{ github.repository }}/releases/tag/v${{ env.VERSION }}).
+          git push --set-upstream origin "${branch}"
 
-            Generated from `containerd-shim-spin@${{ steps.env-file.outputs.previous_version }}.toml` by replacing all references to `${{ steps.env-file.outputs.previous_version }}` with `${{ env.VERSION }}`.
-          signoff: true
-          delete-branch: true
+          title="Add containerd-shim-spin@${VERSION} environment"
+          body=$(cat <<EOF
+          Adds the environment definition for [containerd-shim-spin v${VERSION}](https://github.com/${SOURCE_REPOSITORY}/releases/tag/v${VERSION}).
+
+          Generated from \`containerd-shim-spin@${previous_version}.toml\` by replacing all references to \`${previous_version}\` with \`${VERSION}\`.
+          EOF
+          )
+          pr_number=$(gh pr list --head "${branch}" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "${pr_number}" ]]; then
+            gh pr edit "${pr_number}" --title "${title}" --body "${body}"
+          else
+            gh pr create --head "${branch}" --title "${title}" --body "${body}"
+          fi
