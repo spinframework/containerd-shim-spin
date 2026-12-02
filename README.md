@@ -18,9 +18,33 @@ This project aims to provide the [containerd shim](https://github.com/containerd
 
 Below is a table for referencing the version of the Spin runtime used in each `containerd-shim-spin` release.
 
-| **shim version** | v0.12.0                                                       | v0.13.0                                                       | v0.14.0                                                       | v0.14.1                                                       | v0.15.0                                                       | v0.15.1                                                       | v0.16.0                                                       | v0.17.0                                                       | v0.18.0                                                       | v0.19.0                                                       | v0.20.0                                                       | v0.21.0                                                       | v0.22.0                                                       | v0.23.0                                                       | v0.24.0   | v0.25.0     | v0.25.1 |                                               
-|----|------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---------------------------------------------------------------|---|---|
-| **spin**         | [v2.2.0](https://github.com/fermyon/spin/releases/tag/v2.2.0) | [v2.3.1](https://github.com/fermyon/spin/releases/tag/v2.3.1) | [v2.4.2](https://github.com/fermyon/spin/releases/tag/v2.4.2) | [v2.4.3](https://github.com/fermyon/spin/releases/tag/v2.4.3) | [v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) | [v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) | [v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) | [v3.0.0](https://github.com/fermyon/spin/releases/tag/v3.0.0) | [v3.1.2](https://github.com/fermyon/spin/releases/tag/v3.1.2) | [v3.2.0](https://github.com/fermyon/spin/releases/tag/v3.2.0) | [v3.3.1](https://github.com/fermyon/spin/releases/tag/v3.3.1) | [v3.4.0](https://github.com/fermyon/spin/releases/tag/v3.4.0) | [v3.5.0](https://github.com/fermyon/spin/releases/tag/v3.5.0) | [v3.6.2](https://github.com/spinframework/spin/releases/tag/v3.6.2) | [v3.6.3](https://github.com/spinframework/spin/releases/tag/v3.6.3) | [v4.0.1](https://github.com/spinframework/spin/releases/tag/v4.0.1) | [v4.0.1](https://github.com/spinframework/spin/releases/tag/v4.0.1) |
+| Shim Version  | Spin Version                                                       |
+|---------------|--------------------------------------------------------------------|
+| **Spin v4.x** |                                                                    |
+| *v0.28.0*     | [Spin v4.3.0](https://github.com/fermyon/spin/releases/tag/v4.3.0) |
+| *v0.27.2*     | [Spin v4.2.6](https://github.com/fermyon/spin/releases/tag/v4.2.6) |
+| *v0.27.1*     | [Spin v4.2.5](https://github.com/fermyon/spin/releases/tag/v4.2.5) |
+| *v0.27.0*     | [Spin v4.2.5](https://github.com/fermyon/spin/releases/tag/v4.2.5) |
+| *v0.26.0*     | [Spin v4.1.0](https://github.com/fermyon/spin/releases/tag/v4.1.0) |
+| *v0.25.1*     | [Spin v4.0.0](https://github.com/fermyon/spin/releases/tag/v4.0.0) |
+| *v0.25.0*     | [Spin v4.0.0](https://github.com/fermyon/spin/releases/tag/v4.0.0) |
+| **Spin v3.x** |                                                                    |
+| *v0.24.0*     | [Spin v3.6.3](https://github.com/fermyon/spin/releases/tag/v3.6.3) |
+| *v0.23.0*     | [Spin v3.6.2](https://github.com/fermyon/spin/releases/tag/v3.6.2) |
+| *v0.22.0*     | [Spin v3.5.0](https://github.com/fermyon/spin/releases/tag/v3.5.0) |
+| *v0.21.0*     | [Spin v3.4.0](https://github.com/fermyon/spin/releases/tag/v3.4.0) |
+| *v0.20.0*     | [Spin v3.3.1](https://github.com/fermyon/spin/releases/tag/v3.3.1) |
+| *v0.19.0*     | [Spin v3.2.0](https://github.com/fermyon/spin/releases/tag/v3.2.0) |
+| *v0.18.0*     | [Spin v3.1.2](https://github.com/fermyon/spin/releases/tag/v3.1.2) |
+| *v0.17.0*     | [Spin v3.0.0](https://github.com/fermyon/spin/releases/tag/v3.0.0) |
+| **Spin v2.x** |                                                                    |
+| *v0.16.0*     | [Spin v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) |
+| *v0.15.1*     | [Spin v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) |
+| *v0.15.0*     | [Spin v2.6.0](https://github.com/fermyon/spin/releases/tag/v2.6.0) |
+| *v0.14.1*     | [Spin v2.4.3](https://github.com/fermyon/spin/releases/tag/v2.4.3) |
+| *v0.14.0*     | [Spin v2.4.2](https://github.com/fermyon/spin/releases/tag/v2.4.2) |
+| *v0.13.0*     | [Spin v2.3.1](https://github.com/fermyon/spin/releases/tag/v2.3.1) |
+| *v0.12.0*     | [Spin v2.2.0](https://github.com/fermyon/spin/releases/tag/v2.2.0) |
 
 ## Documentation
 
