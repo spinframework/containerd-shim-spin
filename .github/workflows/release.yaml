@@ -108,6 +108,17 @@ jobs:
         run: |
           rm -f ${HOME}/.docker/config.json
 
+  update-spinkube-docs:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [release, publish-node-installer-image, build-and-push-wasm-images]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/update-spinkube-docs.yaml
+    with:
+      version: ${{ github.ref_name }}
+    secrets:
+      SPINKUBE_DOCS_PR_TOKEN: ${{ secrets.SPINKUBE_DOCS_PR_TOKEN }}
+
   publish-wit:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [release, publish-node-installer-image, build-and-push-wasm-images]

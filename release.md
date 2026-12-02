@@ -67,8 +67,6 @@ following:
    
 This will create a Kind cluster with the new release and deploy a test workload to it.
   
-1. Update [SpinKube documentation](https://github.com/spinframework/spinkube-docs) as
-   necessary. Ensure the latest [node installer
-   image](https://www.spinkube.dev/docs/install/installing-with-helm/#prepare-the-cluster)
-   is used and update the [Shim and Spin version
-   map](https://www.spinkube.dev/docs/install/compatibility-matrices/).
+1. Review and merge the
+   [SpinKube documentation](https://github.com/spinframework/spinkube-docs) that the [Update SpinKube docs
+      workflow](./.github/workflows/update-spinkube-docs.yaml) generated, making any additional release-specific documentation changes needed.

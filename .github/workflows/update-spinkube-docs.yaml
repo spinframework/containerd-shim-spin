@@ -1,0 +1,118 @@
+name: Update SpinKube docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to document (for example, v0.28.0)
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+    secrets:
+      SPINKUBE_DOCS_PR_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-spinkube-docs
+  cancel-in-progress: false
+
+jobs:
+  update-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout automation
+        uses: actions/checkout@v7
+        with:
+          path: automation
+          persist-credentials: false
+
+      - name: Checkout release
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version }}
+          path: shim
+          persist-credentials: false
+
+      - name: Checkout SpinKube docs
+        uses: actions/checkout@v7
+        with:
+          repository: spinframework/spinkube-docs
+          ref: main
+          path: docs
+          token: ${{ secrets.SPINKUBE_DOCS_PR_TOKEN }}
+
+      - name: Prepare docs branch
+        id: branch
+        working-directory: docs
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="containerd-shim-spin-${RELEASE_VERSION#v}"
+          git check-ref-format --branch "$branch"
+          remote_ref=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$remote_ref" ]]; then
+            git fetch origin "refs/heads/$branch"
+            git checkout -b "$branch" FETCH_HEAD
+          else
+            git checkout -b "$branch"
+          fi
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Update versions and compatibility matrix
+        id: versions
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          python3 automation/scripts/update-spinkube-docs.py docs shim "$RELEASE_VERSION"
+
+      - name: Create or update pull request
+        working-directory: docs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SPINKUBE_DOCS_PR_TOKEN }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          VERSION: ${{ steps.versions.outputs.version }}
+          PREVIOUS_VERSION: ${{ steps.versions.outputs.previous_version }}
+          SPIN_VERSION: ${{ steps.versions.outputs.spin_version }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if ! git diff --cached --quiet; then
+            git commit -s -m "Update containerd-shim-spin to v${VERSION}"
+          fi
+          if git merge-base --is-ancestor HEAD origin/main; then
+            echo "Documentation is already up to date on main"
+            exit 0
+          fi
+          git push --set-upstream origin "$BRANCH"
+
+          title="Update containerd-shim-spin to v${VERSION}"
+          body=$(cat <<EOF
+          Updates all references to containerd-shim-spin ${PREVIOUS_VERSION} to ${VERSION}, except in the compatibility matrices.
+
+          Adds a top entry for shim v${VERSION} and Spin v${SPIN_VERSION} to the version map, preserving historical entries.
+
+          Release: https://github.com/${SOURCE_REPOSITORY}/releases/tag/v${VERSION}
+          EOF
+          )
+          pr_number=$(gh pr list --repo spinframework/spinkube-docs \
+            --base main --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$pr_number" ]]; then
+            gh pr edit "$pr_number" --repo spinframework/spinkube-docs \
+              --title "$title" --body "$body"
+          else
+            gh pr create --repo spinframework/spinkube-docs --base main \
+              --head "$BRANCH" --title "$title" --body "$body"
+          fi
