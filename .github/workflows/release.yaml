@@ -107,3 +107,13 @@ jobs:
         if: always()
         run: |
           rm -f ${HOME}/.docker/config.json
+
+  publish-wit:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [release, publish-node-installer-image, build-and-push-wasm-images]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish-wit.yaml
+    secrets:
+      SPIN_ENVIRONMENTS_PR_TOKEN: ${{ secrets.SPIN_ENVIRONMENTS_PR_TOKEN }}
