@@ -7,6 +7,11 @@ world http-trigger-async {
   export wasi:http/handler@0.3.0;
 }
 
+world http-trigger-async-v032 {
+  include platform;
+  export wasi:http/handler@0.3.2;
+}
+
 world http-trigger-async-rc20260315 {
   include platform;
   export wasi:http/handler@0.3.0-rc-2026-03-15;
@@ -81,13 +86,16 @@ world platform {
   include wasi:cli/reactor@0.2.0-rc-2023-10-18;
   include wasi:cli/reactor@0.2.0-rc-2023-11-10;
   include wasi:cli/imports@0.2.6;
+  include wasi:cli/imports@0.2.12;
   include wasi:cli/imports@0.3.0-rc-2026-03-15;
   include wasi:cli/imports@0.3.0;
+  include wasi:cli/imports@0.3.2;
   import wasi:http/outgoing-handler@0.2.0-rc-2023-10-18;
   import wasi:http/outgoing-handler@0.2.0-rc-2023-11-10;
   import wasi:http/outgoing-handler@0.2.6;
   import wasi:http/client@0.3.0-rc-2026-03-15;
   import wasi:http/client@0.3.0;
+  import wasi:http/client@0.3.2;
   include fermyon:spin/platform;
   include fermyon:spin/platform@2.0.0;
   include wasi:keyvalue/imports@0.2.0-draft2;
