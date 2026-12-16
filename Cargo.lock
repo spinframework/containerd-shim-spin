@@ -1694,6 +1694,7 @@ dependencies = [
  "spin-oci",
  "spin-runtime-factors",
  "spin-telemetry",
+ "spin-tls",
  "spin-trigger",
  "spin-trigger-http",
  "spin-trigger-redis",

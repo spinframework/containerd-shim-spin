@@ -12,6 +12,8 @@ mod trigger;
 mod utils;
 
 fn main() {
+    spin_tls::install_default_crypto_provider();
+
     // Configure the shim to have only error level logging for performance improvements.
     let shim_config = Config {
         default_log_level: "error".to_string(),
