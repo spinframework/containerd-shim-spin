@@ -14,7 +14,7 @@ WKG_IMAGE="spin-hello-world"
 WKG_SOURCE="spin"
 
 # build the Docker image for the kind cluster
-docker build -t kind-shim-test "$dockerfile_path"
+docker build --platform "${KIND_NODE_PLATFORM:-linux/amd64}" -t kind-shim-test "$dockerfile_path"
 
 # Start a local registry container
 if [ "$(docker inspect -f '{{.State.Running}}' "${registry_name}" 2>/dev/null || true)" != 'true' ]; then

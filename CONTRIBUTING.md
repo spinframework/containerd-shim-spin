@@ -10,14 +10,53 @@ All commits must be signed and show as **Verified** on GitHub. See GitHub's guid
 
 ## Development environment
 
-The Makefile is optimized for a Linux environment and CI. However, a Linux environment is not needed to run the following commands to install cross, run unit tests, cross-compile the shim to `x86_64-unknown-linux-musl`, and run the integration tests inside a cluster:
+The following commands install cross, run unit tests, and cross-compile the shim:
 
 ```sh
 make install-cross
 make unit-tests
 make build
+```
+
+## Running e2e tests locally
+
+Install Docker with Buildx, Kind, kubectl, Helm, Spin, Rust and Cargo, Go, and
+`wkg` (`make install-wkg`), along with the Rust `wasm32-wasip1` and
+`wasm32-wasip2` targets. The tests require network access, including to
+`ttl.sh` for the wkg test.
+
+Build the Linux shim and run the suites in a new Kind cluster:
+
+```sh
+make build
 make integration-tests
 ```
+
+For an ARM64 host, build and test with:
+
+```sh
+make build ARCH=aarch64
+make integration-tests ARCH=aarch64
+```
+
+Set `BIN_DIR` to use an existing binary directory instead of the default
+`target/<target>/release`. The binary must be built for the chosen `ARCH`;
+musl builds avoid incompatibilities with the Kind node's glibc.
+
+The tests create `test-cluster` and `test-registry` and use ports 8082 and
+5000. Once preparation succeeds, individual suites can be rerun against that
+cluster and its existing images:
+
+```sh
+make integration-docker-build-push-tests
+make integration-spin-registry-push-tests
+make integration-wkg-oci-push-tests
+```
+
+These targets use the current kubectl context; select `kind-test-cluster` before
+running them. A rebuilt shim requires recreating the cluster. When safe,
+`make tests/clean` removes the test cluster, registry, staged binary, and
+`test/` directory. Local runs skip `free-disk`; CI still runs it.
 
 ## Getting help
 

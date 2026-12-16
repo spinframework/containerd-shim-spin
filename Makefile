@@ -3,7 +3,11 @@ PREFIX ?= /usr/local
 INSTALL ?= install
 ARCH ?= x86_64
 TARGET ?= $(ARCH)-unknown-linux-musl
-DOCKER_DEFAULT_PLATFORM ?= linux/amd64
+ifeq ($(ARCH),aarch64)
+KIND_NODE_PLATFORM ?= linux/arm64
+else
+KIND_NODE_PLATFORM ?= linux/amd64
+endif
 CONTAINERD_NAMESPACE ?= default
 TEST_IMG_NAME ?= wasmtest_spin:latest
 CTR_FLAGS ?=
@@ -124,7 +128,7 @@ up:
 	./scripts/up.sh
 
 move-bins:
-	./scripts/move-bins.sh $(BIN_DIR)
+	./scripts/move-bins.sh "$(BIN_DIR)" "$(TARGET)"
 
 deploy-workloads-pushed-using-docker-build-push:
 	./scripts/deploy-workloads.sh "workloads-pushed-using-docker-build-push"
@@ -138,7 +142,10 @@ deploy-workloads-pushed-using-wkg-oci-push:
 pod-terminates-test:
 	./scripts/pod-terminates-test.sh
 
-prepare-cluster-and-images: check-bins move-bins up free-disk pod-status-check
+ifeq ($(IS_CI),true)
+CI_FREE_DISK := free-disk
+endif
+prepare-cluster-and-images: check-bins move-bins up $(CI_FREE_DISK) pod-status-check
 
 # clean
 
