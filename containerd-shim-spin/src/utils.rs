@@ -46,6 +46,12 @@ pub(crate) async fn handle_archive_layer(
         env::set_var("TMPDIR", env::current_dir().unwrap_or(".".into()));
     }
 
+    // Spin's `unpack_archive_layer` now takes a stream of bytes rather than a
+    // byte slice so that large blobs can be written to the cache without being
+    // loaded into memory all at once. That optimization doesn't apply here:
+    // containerd hands the shim the entire layer as an in-memory buffer, so it
+    // is already fully materialized. We wrap it in a single-item stream (at the
+    // cost of one copy) purely to satisfy the new API signature.
     let stream = futures::stream::once(futures::future::ready(Ok::<_, std::io::Error>(
         bytes::Bytes::copy_from_slice(bytes.as_ref()),
     )));
