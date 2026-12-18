@@ -21,6 +21,7 @@ Below is a table for referencing the version of the Spin runtime used in each `c
 | Shim Version  | Spin Version                                                       |
 |---------------|--------------------------------------------------------------------|
 | **Spin v4.x** |                                                                    |
+| *v0.29.0*     | [Spin v4.4.0](https://github.com/fermyon/spin/releases/tag/v4.4.0) |
 | *v0.28.0*     | [Spin v4.3.0](https://github.com/fermyon/spin/releases/tag/v4.3.0) |
 | *v0.27.2*     | [Spin v4.2.6](https://github.com/fermyon/spin/releases/tag/v4.2.6) |
 | *v0.27.1*     | [Spin v4.2.5](https://github.com/fermyon/spin/releases/tag/v4.2.5) |
