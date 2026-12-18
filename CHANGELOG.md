@@ -7,6 +7,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - TODO
 
+## [v0.29.0] - 2026-12-17
+
+### Added
+- Automatically open a PR updating the SpinKube docs on each release ([#490](https://github.com/spinframework/containerd-shim-spin/pull/490))
+- Document the Spin to shim release version map ([#489](https://github.com/spinframework/containerd-shim-spin/pull/489))
+
+### Changed
+- Bump dependencies, update to Spin v4.4.0 ([#500](https://github.com/spinframework/containerd-shim-spin/pull/500))
+- Bump dependencies, update to Spin v4.3.1 ([#498](https://github.com/spinframework/containerd-shim-spin/pull/498))
+- Update WIT for newer Rust toolchain ([#497](https://github.com/spinframework/containerd-shim-spin/pull/497))
+- Make integration tests easier to run locally ([#499](https://github.com/spinframework/containerd-shim-spin/pull/499))
+- Update Rust dependencies and GitHub Actions ([#496](https://github.com/spinframework/containerd-shim-spin/pull/496), [#494](https://github.com/spinframework/containerd-shim-spin/pull/494), [#493](https://github.com/spinframework/containerd-shim-spin/pull/493), [#491](https://github.com/spinframework/containerd-shim-spin/pull/491))
+
+### Fixed
+- Initialize Spin's TLS crypto provider ([#498](https://github.com/spinframework/containerd-shim-spin/pull/498))
+
 ## [v0.28.0] - 2026-12-01
 - Bump WIT package version to current version ([#486](https://github.com/spinframework/containerd-shim-spin/pull/486))
 - Publish a target environment for the containerd-shim-spin- #453
@@ -161,7 +177,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-[Unreleased]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.27.1..HEAD>
+[Unreleased]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.29.0...HEAD>
+[v0.29.0]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.28.0...v0.29.0>
 [v0.27.1]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.27.0...v0.27.1>
 [v0.27.0]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.26.0...v0.27.0>
 [v0.26.0]: <https://github.com/spinframework/containerd-shim-spin/compare/v0.25.1...v0.26.0>
