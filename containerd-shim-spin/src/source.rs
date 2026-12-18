@@ -7,7 +7,10 @@ use oci_spec::image::MediaType;
 use spin_app::locked::LockedApp;
 use spin_loader::{cache::Cache, FilesMountStrategy};
 
-use crate::{constants, utils::handle_archive_layer};
+use crate::{
+    constants,
+    utils::{content_digest, handle_archive_layer},
+};
 
 #[derive(Clone)]
 pub enum Source {
@@ -58,7 +61,10 @@ impl Source {
                                 cache.manifests_dir()
                             );
                             cache
-                                .write_wasm(&artifact.layer, &artifact.config.digest())
+                                .write_wasm(
+                                    &artifact.layer,
+                                    &content_digest(artifact.config.digest())?,
+                                )
                                 .await?;
                         }
                         MediaType::Other(name)
@@ -70,7 +76,10 @@ impl Source {
                                 cache.manifests_dir()
                             );
                             cache
-                                .write_wasm(&artifact.layer, &artifact.config.digest())
+                                .write_wasm(
+                                    &artifact.layer,
+                                    &content_digest(artifact.config.digest())?,
+                                )
                                 .await?;
                             if layers.len() != 1 {
                                 anyhow::bail!(
@@ -78,7 +87,9 @@ impl Source {
                                     layers.len()
                                 );
                             }
-                            return Ok(Source::OciWkg(cache.wasm_path(artifact.config.digest())));
+                            return Ok(Source::OciWkg(
+                                cache.wasm_path(&content_digest(artifact.config.digest())?),
+                            ));
                         }
                         MediaType::Other(name) if name == spin_oci::client::DATA_MEDIATYPE => {
                             log::debug!(
@@ -86,7 +97,10 @@ impl Source {
                                 cache.manifests_dir()
                             );
                             cache
-                                .write_data(&artifact.layer, &artifact.config.digest())
+                                .write_data(
+                                    &artifact.layer,
+                                    &content_digest(artifact.config.digest())?,
+                                )
                                 .await?;
                         }
                         MediaType::Other(name) if name == spin_oci::client::ARCHIVE_MEDIATYPE => {
@@ -94,9 +108,13 @@ impl Source {
                                 "<<< writing archive layer and unpacking contents to cache, near {:?}",
                                 cache.manifests_dir()
                             );
-                            handle_archive_layer(cache, &artifact.layer, &artifact.config.digest())
-                                .await
-                                .context("unable to unpack archive layer")?;
+                            handle_archive_layer(
+                                cache,
+                                &artifact.layer,
+                                &content_digest(artifact.config.digest())?,
+                            )
+                            .await
+                            .context("unable to unpack archive layer")?;
                         }
                         _ => {
                             log::debug!(
@@ -300,7 +318,8 @@ mod tests {
 
         assert!(matches!(source, Source::OciSpin));
         // Check that it was written to cache
-        let expected_path = cache.wasm_path(Digest::from_str(TEST_DIGEST).unwrap());
+        let expected_path =
+            cache.wasm_path(&content_digest(&Digest::from_str(TEST_DIGEST).unwrap()).unwrap());
         assert!(
             expected_path.exists(),
             "wasm not written to cache at expected path {:?}",

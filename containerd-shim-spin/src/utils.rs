@@ -8,6 +8,7 @@ use anyhow::{anyhow, Context, Result};
 use containerd_shim_wasm::sandbox::context::WasmLayer;
 use oci_spec::image::MediaType;
 use spin_app::locked::LockedApp;
+use spin_common::sha256::ContentDigest;
 use spin_loader::cache::Cache;
 
 use crate::constants;
@@ -25,10 +26,15 @@ pub(crate) async fn initialize_cache() -> Result<Cache, anyhow::Error> {
     Ok(cache)
 }
 
+/// Converts an OCI digest into the content digest type used by Spin's cache.
+pub(crate) fn content_digest(digest: &oci_spec::image::Digest) -> Result<ContentDigest> {
+    ContentDigest::try_from(digest.to_string())
+}
+
 pub(crate) async fn handle_archive_layer(
     cache: &Cache,
     bytes: impl AsRef<[u8]>,
-    digest: impl AsRef<str>,
+    digest: &ContentDigest,
 ) -> Result<()> {
     // spin_oci::client::unpack_archive_layer attempts to create a tempdir via tempfile::tempdir()
     // which will fall back to /tmp if TMPDIR is not set. /tmp is either not found or not accessible
@@ -40,7 +46,16 @@ pub(crate) async fn handle_archive_layer(
         env::set_var("TMPDIR", env::current_dir().unwrap_or(".".into()));
     }
 
-    spin_oci::client::unpack_archive_layer(cache, bytes, digest).await
+    // Spin's `unpack_archive_layer` now takes a stream of bytes rather than a
+    // byte slice so that large blobs can be written to the cache without being
+    // loaded into memory all at once. That optimization doesn't apply here:
+    // containerd hands the shim the entire layer as an in-memory buffer, so it
+    // is already fully materialized. We wrap it in a single-item stream (at the
+    // cost of one copy) purely to satisfy the new API signature.
+    let stream = futures::stream::once(futures::future::ready(Ok::<_, std::io::Error>(
+        bytes::Bytes::copy_from_slice(bytes.as_ref()),
+    )));
+    spin_oci::client::unpack_archive_layer(cache, stream, digest).await
 }
 
 // Returns Some(WasmLayer) if the layer contains wasm, otherwise None
