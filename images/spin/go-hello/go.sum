@@ -1,7 +1,7 @@
 github.com/apparentlymart/go-userdirs v0.0.0-20200915174352-b0c018a67c13 h1:JtuelWqyixKApmXm3qghhZ7O96P6NKpyrlSIe8Rwnhw=
 github.com/apparentlymart/go-userdirs v0.0.0-20200915174352-b0c018a67c13/go.mod h1:7kfpUbyCdGJ9fDRCp3fopPQi5+cKNHgTE4ZuNrO71Cw=
-github.com/bytecodealliance/componentize-go v0.5.2 h1:JeX8OJ4UTmhoc6uobaRVmGtCccQjN5xQ1Lj/ZTzHVTE=
-github.com/bytecodealliance/componentize-go v0.5.2/go.mod h1:6RkuNXStgZdo4i5KGLDWPxr3tRNP+YFFZ/xUJuVhtd0=
+github.com/bytecodealliance/componentize-go v0.5.4 h1:BI6caitUhrEEwOHuBdv+x001khXbGA7pOVbQ7WEXN/M=
+github.com/bytecodealliance/componentize-go v0.5.4/go.mod h1:6RkuNXStgZdo4i5KGLDWPxr3tRNP+YFFZ/xUJuVhtd0=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/gofrs/flock v0.13.0 h1:95JolYOvGMqeH31+FC7D2+uULf6mG61mEZ/A8dRYMzw=
