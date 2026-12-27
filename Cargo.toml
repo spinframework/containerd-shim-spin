@@ -14,3 +14,9 @@ members = [
     "containerd-shim-spin",
     "conformance-tests"
 ]
+
+# TEMPORARY: depends on containerd/runwasi#1186, stacked on #1188.
+# Drop this patch once that is merged and released.
+[patch.crates-io]
+containerd-shim-wasm = { git = "https://github.com/slonopotamus/runwasi", branch = "darwin-support" }
+containerd-shimkit = { git = "https://github.com/slonopotamus/runwasi", branch = "darwin-support" }

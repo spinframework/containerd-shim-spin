@@ -2,13 +2,18 @@ name: Run Check
 
 on:
   workflow_call:
+    inputs:
+      os:
+        description: Runner OS to check on
+        type: string
+        default: ubuntu-latest
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   check:
     name: check
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions-rust-lang/setup-rust-toolchain@v2

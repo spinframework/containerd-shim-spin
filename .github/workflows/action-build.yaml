@@ -17,6 +17,10 @@ jobs:
               os: "ubuntu-latest",
               arch: "aarch64"
             }
+          - {
+              os: "macos-latest",
+              arch: "aarch64"
+            }
     env:
       ARCH: ${{ matrix.config.arch }}
     steps:
@@ -43,7 +47,12 @@ jobs:
       - name: Package release assets
         run: |
           mkdir _dist
-          cp target/${{ matrix.config.arch }}-unknown-linux-musl/release/containerd-shim-spin-v2 _dist/
+          if [ "$RUNNER_OS" = "macos" ]; then
+            # Built natively, so the binary is in target/release.
+            cp target/release/containerd-shim-spin-v2 _dist/
+          else
+            cp target/${{ matrix.config.arch }}-unknown-linux-musl/release/containerd-shim-spin-v2 _dist/
+          fi
           cd _dist
           tar czf containerd-shim-spin-v2-${{ env.RUNNER_OS }}-${{ matrix.config.arch }}.tar.gz containerd-shim-spin-v2
       - name: Upload shim artifacts
