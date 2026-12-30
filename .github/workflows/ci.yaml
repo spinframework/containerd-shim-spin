@@ -12,7 +12,12 @@ env:
   CARGO_TERM_COLOR: always
 jobs:
   rustfmt:
+    strategy:
+      matrix:
+        os: ["ubuntu-latest", "macos-latest"]
     uses: ./.github/workflows/action-check.yml
+    with:
+      os: ${{ matrix.os }}
   build:
     uses: ./.github/workflows/action-build.yaml
   build-wasm-images:

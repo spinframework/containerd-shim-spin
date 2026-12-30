@@ -22,6 +22,19 @@ BIN_DIR ?=
 
 UNAME_S := $(shell uname -s)
 
+# Darwin has no cross/musl toolchain, so build and test natively instead.
+ifeq ($(UNAME_S),Darwin)
+BUILD_PREREQ := build-cargo
+TEST_CMD := cargo test $(RELEASE_FLAG) -p containerd-shim-spin-v2 $(VERBOSE_FLAG)
+SETUP_CMD := ./scripts/setup-darwin.sh
+else
+BUILD_PREREQ := build-cross-$(TARGET)
+TEST_CMD := cross test $(RELEASE_FLAG) --target $(TARGET) -p containerd-shim-spin-v2 $(VERBOSE_FLAG)
+endif
+ifeq ($(UNAME_S),Linux)
+SETUP_CMD := ./scripts/setup-linux.sh
+endif
+
 export
 
 
@@ -31,7 +44,7 @@ export
 
 # build defaults to the static build using cross
 # example. ARCH=x86_64 make build
-build: build-cross-$(TARGET)
+build: $(BUILD_PREREQ)
 	echo "Build complete"
 
 # build-cargo can be used to build binary targeting the host
@@ -52,7 +65,7 @@ test: unit-tests integration-tests
 
 # unit-tests
 unit-tests: build
-	cross test $(RELEASE_FLAG) --target $(TARGET) -p containerd-shim-spin-v2 $(VERBOSE_FLAG)
+	$(TEST_CMD)
 
 # integration-tests
 integration-tests: prepare-cluster-and-images integration-docker-build-push-tests integration-spin-registry-push-tests integration-wkg-oci-push-tests
@@ -175,8 +188,8 @@ pod-status-check:
 	./scripts/pod-status-check.sh
 
 setup:
-ifeq ($(UNAME_S),Linux)
-	./scripts/setup-linux.sh
+ifdef SETUP_CMD
+	$(SETUP_CMD)
 else
-	@echo "Unsupported OS. Please use a Linux-based OS."
+	@echo "Unsupported OS: $(UNAME_S). Please use a Linux-based OS or Darwin."
 endif
